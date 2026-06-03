@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To Do App</title>
+<style>
+body{
+font-family:Arial;
+background:#34495e;
+display:flex;
+justify-content:center;
+padding-top:50px;
+}
+.todo{
+background:white;
+padding:20px;
+width:320px;
+border-radius:10px;
+}
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+button{
+padding:8px;
+margin:3px;
+border:none;
+background:#3498db;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+li{
+background:#ecf0f1;
+margin:10px 0;
+padding:10px;
+border-radius:5px;
+list-style:none;
+}
+.complete{
+text-decoration:line-through;
+color:gray;
+}
+</style>
+</head>
+<body>
+<div class="todo">
+<h2>To Do List</h2>
+<input type="text" id="text" placeholder="Task">
+<input type="date" id="date">
+<button onclick="add()">Add Task</button>
+<ul id="list"></ul>
+</div>
+<script>
+function add(){
+let text=document.getElementById("text");
+let date=document.getElementById("date");
+if(text.value=="") return;
+let li=document.createElement("li");
+li.innerHTML=
+`
+<b>${text.value}</b><br>
+${date.value}<br>
+<button onclick="finish(this)">✓</button>
+<button onclick="edit(this)">Edit</button>
+<button onclick="removeTask(this)">Delete</button>
+`;
+document.getElementById("list").appendChild(li);
+text.value="";
+date.value="";
+}
+function finish(x){
+x.parentElement.classList.toggle("complete");
+}
+function edit(x){
+let t=prompt(
+"Edit Task",
+x.parentElement.querySelector("b").innerText
+);
+if(t)
+x.parentElement.querySelector("b").innerText=t;
+}
+function removeTask(x){
+x.parentElement.remove();}
+</script>
+</body>
+</html>
